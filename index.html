@@ -207,10 +207,12 @@
     [data-zoom] { cursor: zoom-in; }
 
     /* ====== Galeria (swipe na telefonie) ====== */
-    .gallery {
+    .gallery-wrap {
       position: relative;
       align-self: stretch;
       margin: 1rem -1.25rem 0;
+    }
+    .gallery {
       padding: 0 1.25rem;
       display: flex;
       gap: .9rem;
@@ -242,10 +244,7 @@
       text-shadow: 0 1px 3px rgba(0,0,0,.7);
       pointer-events: none;
     }
-    @media (min-width: 900px) {
-      .gallery { justify-content: center; }
-      .gallery figure { flex-basis: 20rem; }
-    }
+    .gallery-arrow { display: none; }
     .swipe-hint {
       margin-top: 1rem;
       font-size: .7rem;
@@ -272,6 +271,26 @@
       text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     }
     .card a.map-link::after { content: " ↗"; opacity: .6; }
+
+    /* Karty na komputerze: szersze, równa wysokość zdjęć, większy tekst */
+    @media (min-width: 900px) {
+      .cards { max-width: 78rem; gap: 2rem; }
+      .card.has-img > .card-img,
+      .card-imgs { height: clamp(16rem, 24vw, 24rem); }
+      .card-imgs .card-img { height: 100%; aspect-ratio: auto; }
+      .card.has-img .card-body { padding: 2.25rem 2rem 2.75rem; }
+      .card .time { font-size: 2.6rem; }
+      .card h3 { font-size: 1.9rem; }
+      .card p { font-size: 1.1rem; }
+      /* karta bez zdjęcia: treść na środku zamiast przy górnej krawędzi */
+      .card:not(.has-img) {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 3rem 2.5rem;
+      }
+      .card .icon { font-size: 2.6rem; margin-bottom: 1.5rem; }
+    }
 
     /* ====== Dress code – paleta ====== */
     .palette {
@@ -312,7 +331,38 @@
       width: auto;
       height: min(72vw, 24rem);
     }
-    @media (min-width: 900px) { .gallery.mood { justify-content: flex-start; } }
+
+    /* ====== Galerie na komputerze: większe zdjęcia + strzałki zamiast swipe ====== */
+    @media (min-width: 900px) {
+      .gallery { padding: 0 4rem; scroll-padding-inline: 4rem; gap: 1.25rem; }
+      .gallery figure { flex-basis: min(26vw, 28rem, 52svh); }
+      .gallery figcaption { font-size: .75rem; right: .8rem; bottom: .7rem; }
+      .gallery.mood img { height: min(32rem, 55svh); }
+    }
+    @media (hover: hover) and (pointer: fine) {
+      .gallery-arrow {
+        display: grid;
+        place-items: center;
+        position: absolute;
+        top: 50%;
+        z-index: 1;
+        width: 3.2rem; height: 3.2rem;
+        border-radius: 50%;
+        border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent);
+        background: color-mix(in srgb, var(--bg) 85%, transparent);
+        backdrop-filter: blur(6px);
+        color: var(--ink);
+        cursor: pointer;
+        transform: translateY(-50%);
+        transition: opacity .3s, background .3s, color .3s;
+      }
+      .gallery-arrow:hover { background: var(--ink); color: var(--bg); }
+      .gallery-arrow:disabled { opacity: 0; pointer-events: none; }
+      .gallery-arrow.prev { left: 1.25rem; }
+      .gallery-arrow.next { right: 1.25rem; }
+      .gallery-arrow svg { width: 1.2rem; height: 1.2rem; fill: none; stroke: currentColor; stroke-width: 1.5; }
+      .swipe-hint { display: none; }
+    }
 
     /* ====== Finał na tle zdjęcia (bez ciemnej „szyby”) ====== */
     .final {
@@ -334,6 +384,56 @@
       box-shadow: 0 4px 20px rgba(0, 0, 0, .35);
     }
     .final .btn:hover { background: #fff; color: #23283a; }
+    /* na telefonie tekst układa się bezpośrednio w sekcji, osobne zdjęcie ukryte */
+    .final-text { display: contents; }
+    .final-photo { display: none; }
+
+    /* Na poziomym ekranie pionowe zdjęcie jako tło by się ucięło i rozmyło:
+       zamiast tego zdjęcie obok tekstu, a w tle jego mocno rozmyta wersja */
+    @media (min-width: 900px) and (orientation: landscape) {
+      .final {
+        display: grid;
+        grid-template-columns: minmax(0, auto) minmax(0, 34rem);
+        justify-content: center;
+        align-items: center;
+        gap: 5rem;
+        padding: 4rem 3rem;
+        /* granat + ciepła poświata zachodu za tekstem */
+        background:
+          radial-gradient(ellipse 60% 70% at 72% 45%, rgba(212, 150, 100, .22), transparent 70%),
+          radial-gradient(ellipse 50% 60% at 20% 90%, rgba(116, 184, 238, .10), transparent 70%),
+          #23283a;
+        overflow: hidden;
+        isolation: isolate;
+      }
+      .final::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        background: url("img/photos/zachod-2.jpg") center / cover no-repeat;
+        filter: blur(50px) saturate(1.3);
+        opacity: .35;
+        transform: scale(1.2);
+      }
+      .final-photo {
+        display: block;
+        height: min(78svh, 46rem);
+        width: auto;
+        max-width: 100%;
+        aspect-ratio: 3 / 4;
+        object-fit: cover;
+        border-radius: 4px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, .45);
+        justify-self: end;
+      }
+      .final-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .final .btn { margin-top: 2.5rem; }
+    }
 
     /* ====== Lightbox ====== */
     #lightbox {
@@ -447,19 +547,23 @@
   <section data-bg="#f3ebe1" data-ink="#3b3430" data-accent="#a8876a">
     <h2 class="reveal">Nasze chwile</h2>
     <!-- Kolejność chronologiczna: noc Kupały → wieczór → pojedyncze → oświadczyny -->
-    <div class="gallery reveal d1">
-      <!-- noc Kupały -->
-      <figure><img src="img/photos/chata.jpg" alt="Hanna i Karol przed chatą krytą strzechą" width="960" height="1280" loading="lazy" data-zoom><figcaption>Noc Kupały, 2024</figcaption></figure>
-      <figure><img src="img/photos/zachod-1.jpg" alt="Spacer o zachodzie słońca" width="960" height="1280" loading="lazy" data-zoom><figcaption>Noc Kupały, 2024</figcaption></figure>
-      <!-- wieczór -->
-      <figure><img src="img/photos/wieczor.jpg" alt="Wieczór pod lampkami na skraju pola" width="960" height="1280" loading="lazy" data-zoom><figcaption>Wesele Juli i Wojtka, 2025</figcaption></figure>
-      <!-- pojedyncze – zawsze obok siebie; karol.jpg odbity lustrzanie (oryginał: img/IMG_3616.HEIC), żebyśmy patrzyli na siebie -->
-      <figure><img src="img/photos/hania.jpg" alt="Hanna w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom><figcaption>Mediolan, 2026</figcaption></figure>
-      <figure><img src="img/photos/karol.jpg" alt="Karol w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom><figcaption>Mediolan, 2026</figcaption></figure>
-      <!-- oświadczyny -->
-      <figure><img src="img/photos/pierscionek.jpg" alt="Dłoń z pierścionkiem zaręczynowym i nasz cień" width="960" height="1280" style="object-position: center 70%" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
-      <figure><img src="img/photos/oswiadczyny.jpg" alt="Hanna i Karol tuż po oświadczynach" width="1280" height="960" style="object-position: 62% center" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
-      <figure><img src="img/photos/las.jpg" alt="Hanna i Karol w wiosennym lesie" width="1280" height="960" style="object-position: 60% center" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
+    <div class="gallery-wrap reveal d1">
+      <div class="gallery">
+        <!-- noc Kupały -->
+        <figure><img src="img/photos/chata.jpg" alt="Hanna i Karol przed chatą krytą strzechą" width="960" height="1280" loading="lazy" data-zoom><figcaption>Noc Kupały, 2024</figcaption></figure>
+        <figure><img src="img/photos/zachod-1.jpg" alt="Spacer o zachodzie słońca" width="960" height="1280" loading="lazy" data-zoom><figcaption>Noc Kupały, 2024</figcaption></figure>
+        <!-- wieczór -->
+        <figure><img src="img/photos/wieczor.jpg" alt="Wieczór pod lampkami na skraju pola" width="960" height="1280" loading="lazy" data-zoom><figcaption>Wesele Juli i Wojtka, 2025</figcaption></figure>
+        <!-- pojedyncze – zawsze obok siebie; karol.jpg odbity lustrzanie (oryginał: img/IMG_3616.HEIC), żebyśmy patrzyli na siebie -->
+        <figure><img src="img/photos/hania.jpg" alt="Hanna w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom><figcaption>Mediolan, 2026</figcaption></figure>
+        <figure><img src="img/photos/karol.jpg" alt="Karol w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom><figcaption>Mediolan, 2026</figcaption></figure>
+        <!-- oświadczyny -->
+        <figure><img src="img/photos/pierscionek.jpg" alt="Dłoń z pierścionkiem zaręczynowym i nasz cień" width="960" height="1280" style="object-position: center 70%" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
+        <figure><img src="img/photos/oswiadczyny.jpg" alt="Hanna i Karol tuż po oświadczynach" width="1280" height="960" style="object-position: 62% center" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
+        <figure><img src="img/photos/las.jpg" alt="Hanna i Karol w wiosennym lesie" width="1280" height="960" style="object-position: 60% center" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
+      </div>
+      <button class="gallery-arrow prev" type="button" aria-label="Poprzednie zdjęcie"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="gallery-arrow next" type="button" aria-label="Następne zdjęcie"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="swipe-hint">przesuń →</p>
   </section>
@@ -497,7 +601,7 @@
         <div class="icon">✉️</div>
         <span class="time">do 30.06</span>
         <h3>Potwierdzenie</h3>
-        <p>Prosimy o potwierdzenie obecności do 30 czerwca 2027</p>
+        <p>Prosimy o potwierdzenie obecności do 30&nbsp;czerwca 2027</p>
       </article>
     </div>
   </section>
@@ -526,27 +630,35 @@
     </ul>
 
     <p class="subhead reveal">Poznajcie klimat naszego wesela</p>
-    <div class="gallery mood reveal d1" data-infinite>
-      <figure><img src="img/dresscode/stroj.jpg" alt="Strój ludowy z wstążkami" width="641" height="800" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/korale.jpg" alt="Korale i ludowe naszyjniki" width="601" height="640" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/dalie.jpg" alt="Dalie w odcieniach czerwieni i pomarańczu" width="601" height="800" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/serca.jpg" alt="Ludowe wzory serc" width="736" height="663" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/pajak.jpg" alt="Słomiany pająk" width="450" height="800" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/aksamitki.jpg" alt="Haftowane aksamitki" width="601" height="800" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/bukiet.jpg" alt="Kolorowy bukiet" width="666" height="800" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/wzor.jpg" alt="Czerwony wzór ludowy" width="736" height="589" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/wstazki.jpg" alt="Kolorowe wstążki i światełka" width="727" height="800" loading="lazy" data-zoom></figure>
-      <figure><img src="img/dresscode/slomiane-ozdoby.jpg" alt="Słomiane ozdoby na drzwiach" width="533" height="800" loading="lazy" data-zoom></figure>
+    <div class="gallery-wrap reveal d1">
+      <div class="gallery mood" data-infinite>
+        <figure><img src="img/dresscode/stroj.jpg" alt="Strój ludowy z wstążkami" width="641" height="800" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/korale.jpg" alt="Korale i ludowe naszyjniki" width="601" height="640" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/dalie.jpg" alt="Dalie w odcieniach czerwieni i pomarańczu" width="601" height="800" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/serca.jpg" alt="Ludowe wzory serc" width="736" height="663" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/pajak.jpg" alt="Słomiany pająk" width="450" height="800" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/aksamitki.jpg" alt="Haftowane aksamitki" width="601" height="800" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/bukiet.jpg" alt="Kolorowy bukiet" width="666" height="800" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/wzor.jpg" alt="Czerwony wzór ludowy" width="736" height="589" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/wstazki.jpg" alt="Kolorowe wstążki i światełka" width="727" height="800" loading="lazy" data-zoom></figure>
+        <figure><img src="img/dresscode/slomiane-ozdoby.jpg" alt="Słomiane ozdoby na drzwiach" width="533" height="800" loading="lazy" data-zoom></figure>
+      </div>
+      <button class="gallery-arrow prev" type="button" aria-label="Poprzednie zdjęcie"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button class="gallery-arrow next" type="button" aria-label="Następne zdjęcie"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
     <p class="swipe-hint">przesuń →</p>
   </section>
 
   <!-- 6. Finał (tło: zdjęcie o zachodzie; tekst na górze, przycisk na dole; strona kończy się na zdjęciu) -->
   <section class="final" data-bg="#23283a" data-ink="#f3ede4" data-accent="#d4b98c">
-    <p class="eyebrow reveal">Do zobaczenia</p>
-    <p class="names reveal d1">Hanna <span class="amp">&</span> Karol</p>
-    <p class="lead reveal d2">Nie możemy się doczekać, by świętować ten dzień razem z Wami.</p>
-    <a class="btn reveal" id="calendar-btn" href="#">Dodaj do kalendarza</a>
+    <!-- widoczne tylko na komputerze (na telefonie to zdjęcie jest tłem sekcji) -->
+    <img class="final-photo reveal" src="img/photos/zachod-2.jpg" alt="Hanna i Karol o zachodzie słońca" width="960" height="1280" loading="lazy" data-zoom>
+    <div class="final-text">
+      <p class="eyebrow reveal">Do zobaczenia</p>
+      <p class="names reveal d1">Hanna <span class="amp">&</span> Karol</p>
+      <p class="lead reveal d2">Nie możemy się doczekać, by świętować ten dzień razem z Wami.</p>
+      <a class="btn reveal" id="calendar-btn" href="#">Dodaj do kalendarza</a>
+    </div>
   </section>
 
   <dialog id="lightbox"><img alt=""></dialog>
@@ -643,6 +755,29 @@
           else if (pos > w) jump(-w);
         }, 120);
       }, { passive: true });
+    });
+
+    // ---- Strzałki galerii (widoczne tylko z myszką, patrz CSS) ----
+    document.querySelectorAll(".gallery-wrap").forEach((wrap) => {
+      const track = wrap.querySelector(".gallery");
+      const prev = wrap.querySelector(".gallery-arrow.prev");
+      const next = wrap.querySelector(".gallery-arrow.next");
+      const infinite = track.hasAttribute("data-infinite");
+      const step = () => {
+        const fig = track.querySelector("figure");
+        return fig.offsetWidth + parseFloat(getComputedStyle(track).columnGap || 0);
+      };
+      prev.addEventListener("click", () => track.scrollBy({ left: -step(), behavior: "smooth" }));
+      next.addEventListener("click", () => track.scrollBy({ left: step(), behavior: "smooth" }));
+      // na końcach zwykłej galerii chowamy niepotrzebną strzałkę
+      const update = () => {
+        if (infinite) return;
+        prev.disabled = track.scrollLeft <= 2;
+        next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      };
+      track.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      update();
     });
 
     // ---- Powiększanie zdjęć (tap → pełny ekran, tap → zamknij) ----

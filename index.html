@@ -237,6 +237,18 @@
       border-radius: 4px;
     }
     .gallery:not(.mood) img { aspect-ratio: 3 / 4; }
+    .gallery figure { position: relative; }
+    .gallery figcaption {
+      position: absolute;
+      right: .6rem;
+      bottom: .5rem;
+      font-family: var(--sans);
+      font-size: .68rem;
+      letter-spacing: .06em;
+      color: #fff;
+      text-shadow: 0 1px 3px rgba(0,0,0,.7);
+      pointer-events: none;
+    }
     @media (min-width: 900px) {
       .gallery { justify-content: center; }
       .gallery figure { flex-basis: 20rem; }
@@ -399,17 +411,17 @@
     <!-- Kolejność chronologiczna: noc Kupały → wieczór → pojedyncze → oświadczyny -->
     <div class="gallery reveal d1">
       <!-- noc Kupały -->
-      <figure><img src="img/photos/chata.jpg" alt="Hanna i Karol przed chatą krytą strzechą" width="960" height="1280" loading="lazy" data-zoom></figure>
-      <figure><img src="img/photos/zachod-1.jpg" alt="Spacer o zachodzie słońca" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/chata.jpg" alt="Hanna i Karol przed chatą krytą strzechą" width="960" height="1280" loading="lazy" data-zoom><figcaption>Noc Kupały, 2024</figcaption></figure>
+      <figure><img src="img/photos/zachod-1.jpg" alt="Spacer o zachodzie słońca" width="960" height="1280" loading="lazy" data-zoom><figcaption>Noc Kupały, 2024</figcaption></figure>
       <!-- wieczór -->
-      <figure><img src="img/photos/wieczor.jpg" alt="Wieczór pod lampkami na skraju pola" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/wieczor.jpg" alt="Wieczór pod lampkami na skraju pola" width="960" height="1280" loading="lazy" data-zoom><figcaption>Wesele Juli i Wojtka, 2025</figcaption></figure>
       <!-- pojedyncze – zawsze obok siebie; karol.jpg odbity lustrzanie (oryginał: img/IMG_3616.HEIC), żebyśmy patrzyli na siebie -->
-      <figure><img src="img/photos/hania.jpg" alt="Hanna w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom></figure>
-      <figure><img src="img/photos/karol.jpg" alt="Karol w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/hania.jpg" alt="Hanna w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom><figcaption>Mediolan, 2026</figcaption></figure>
+      <figure><img src="img/photos/karol.jpg" alt="Karol w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom><figcaption>Mediolan, 2026</figcaption></figure>
       <!-- oświadczyny -->
-      <figure><img src="img/photos/pierscionek.jpg" alt="Dłoń z pierścionkiem zaręczynowym i nasz cień" width="960" height="1280" style="object-position: center 70%" loading="lazy" data-zoom></figure>
-      <figure><img src="img/photos/oswiadczyny.jpg" alt="Hanna i Karol tuż po oświadczynach" width="1280" height="960" style="object-position: 62% center" loading="lazy" data-zoom></figure>
-      <figure><img src="img/photos/las.jpg" alt="Hanna i Karol w wiosennym lesie" width="1280" height="960" style="object-position: 60% center" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/pierscionek.jpg" alt="Dłoń z pierścionkiem zaręczynowym i nasz cień" width="960" height="1280" style="object-position: center 70%" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
+      <figure><img src="img/photos/oswiadczyny.jpg" alt="Hanna i Karol tuż po oświadczynach" width="1280" height="960" style="object-position: 62% center" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
+      <figure><img src="img/photos/las.jpg" alt="Hanna i Karol w wiosennym lesie" width="1280" height="960" style="object-position: 60% center" loading="lazy" data-zoom><figcaption>Oświadczyny, 2026</figcaption></figure>
     </div>
     <p class="swipe-hint">przesuń →</p>
   </section>

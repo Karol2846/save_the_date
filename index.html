@@ -184,6 +184,8 @@
       display: block;
       margin-bottom: .4rem;
     }
+    .card .time.small { font-size: 1.5rem; margin-bottom: .2rem; }
+    .nowrap { white-space: nowrap; }
 
     /* ====== Finał ====== */
     .final .names { font-size: clamp(2.5rem, 8vw, 5rem); }
@@ -280,6 +282,7 @@
       .card-imgs .card-img { height: 100%; aspect-ratio: auto; }
       .card.has-img .card-body { padding: 2.25rem 2rem 2.75rem; }
       .card .time { font-size: 2.6rem; }
+      .card .time.small { font-size: 1.9rem; }
       .card h3 { font-size: 1.9rem; }
       .card p { font-size: 1.1rem; }
       /* karta bez zdjęcia: treść na środku zamiast przy górnej krawędzi */
@@ -531,7 +534,7 @@
   <section id="o-nas" data-bg="#dfe5da" data-ink="#2f3b33" data-accent="#6f8a74">
     <h2 class="reveal">Bierzemy ślub!</h2>
     <p class="lead reveal d1">
-      To już oficjalne, pobieramy się! Ten dzień nie byłby kompletny bez was, więc już teraz zarezerwujcie termin 28 sierpnia (2027).
+      To już oficjalne, pobieramy się! Ten dzień nie byłby kompletny bez Was, więc już teraz zarezerwujcie termin 28 sierpnia (2027).
       Zaproszenia przekażemy Wam niebawem :)
     </p>
     <div class="divider reveal d2"></div>
@@ -579,7 +582,7 @@
         </div>
         <div class="card-body">
           <span class="time">15:00</span>
-          <h3>Ceremonia</h3>
+          <span class="time">Ślub</span>
           <p>
             <a class="map-link" target="_blank" rel="noopener"
                href="https://www.google.com/maps/place/Parafia+%C5%9Bw.+Jakuba+Aposto%C5%82a+w+Lublinie/@51.1938863,22.5833342,14.71z/data=!4m6!3m5!1s0x4722563e14d39e87:0x2b20c60670f99e80!8m2!3d51.1945313!4d22.5957263!16s%2Fg%2F122rvy3k">Kościół pw. św. Jakuba Apostoła, Lublin</a>
@@ -589,8 +592,8 @@
       <article class="card has-img reveal d2">
         <img class="card-img" src="img/venues/siedlisko-jablonna.jpg" alt="Siedlisko Jabłonna z lotu ptaka" width="1440" height="1079" loading="lazy" data-zoom>
         <div class="card-body">
-          <span class="time">po ceremonii</span>
-          <h3>Przyjęcie</h3>
+          <span class="time small">po ślubie</span>
+          <span class="time">Przyjęcie</span>
           <p>
             <a class="map-link" target="_blank" rel="noopener"
                href="https://www.google.com/maps/search/?api=1&amp;query=Siedlisko+Jab%C5%82onna">Siedlisko Jabłonna<br>Jabłonna k. Lublina</a>
@@ -601,7 +604,7 @@
         <div class="icon">✉️</div>
         <span class="time">do 30.06</span>
         <h3>Potwierdzenie</h3>
-        <p>Prosimy o potwierdzenie obecności do 30&nbsp;czerwca 2027</p>
+        <p>Prosimy o potwierdzenie obecności do <span class="nowrap">30 czerwca 2027</span></p>
       </article>
     </div>
   </section>

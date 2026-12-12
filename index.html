@@ -208,13 +208,6 @@
     }
     .btn:hover { background: var(--ink); color: var(--bg); }
 
-    footer {
-      padding: 2rem 1rem 3rem;
-      text-align: center;
-      font-size: .75rem;
-      letter-spacing: .2em;
-      opacity: .5;
-    }
 
     /* ====== Zdjęcia – wspólne ====== */
     img { display: block; max-width: 100%; height: auto; }
@@ -222,6 +215,7 @@
 
     /* ====== Galeria (swipe na telefonie) ====== */
     .gallery {
+      position: relative;
       align-self: stretch;
       margin: 1rem -1.25rem 0;
       padding: 0 1.25rem;
@@ -239,10 +233,10 @@
     }
     .gallery img {
       width: 100%;
-      aspect-ratio: 3 / 4;
       object-fit: cover;
       border-radius: 4px;
     }
+    .gallery:not(.mood) img { aspect-ratio: 3 / 4; }
     @media (min-width: 900px) {
       .gallery { justify-content: center; }
       .gallery figure { flex-basis: 20rem; }
@@ -312,19 +306,29 @@
     .gallery.mood img {
       width: auto;
       height: min(72vw, 24rem);
-      aspect-ratio: auto;
     }
     @media (min-width: 900px) { .gallery.mood { justify-content: flex-start; } }
 
     /* ====== Finał na tle zdjęcia (bez ciemnej „szyby”) ====== */
     .final {
       background:
-        linear-gradient(rgba(20, 22, 35, .5), rgba(20, 22, 35, 0) 55%),
+        linear-gradient(rgba(20, 22, 35, .5), rgba(20, 22, 35, 0) 45%,
+                        rgba(20, 22, 35, 0) 70%, rgba(20, 22, 35, .55)),
         url("img/photos/zachod-2.jpg") center / cover no-repeat;
       justify-content: flex-start;
-      padding-top: 5rem;
+      padding: 5rem 1.25rem 3rem;
     }
     .final > * { text-shadow: 0 1px 12px rgba(0, 0, 0, .55); }
+    /* przycisk przyklejony do dołu zdjęcia, jasny, żeby był widoczny */
+    .final .btn {
+      margin-top: auto;
+      background: rgba(243, 237, 228, .92);
+      color: #23283a;
+      border-color: transparent;
+      text-shadow: none;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, .35);
+    }
+    .final .btn:hover { background: #fff; color: #23283a; }
 
     /* ====== Lightbox ====== */
     #lightbox {
@@ -392,11 +396,20 @@
   <!-- 3. Nasze zdjęcia (swipe) -->
   <section data-bg="#f3ebe1" data-ink="#3b3430" data-accent="#a8876a">
     <h2 class="reveal">Nasze chwile</h2>
+    <!-- Kolejność chronologiczna: noc Kupały → wieczór → pojedyncze → oświadczyny -->
     <div class="gallery reveal d1">
-      <figure><img src="img/photos/oswiadczyny.jpg" alt="Hanna i Karol tuż po oświadczynach" width="1280" height="960" style="object-position: 62% center" loading="lazy" data-zoom></figure>
-      <figure><img src="img/photos/las.jpg" alt="Hanna i Karol w wiosennym lesie" width="1280" height="960" style="object-position: 60% center" loading="lazy" data-zoom></figure>
+      <!-- noc Kupały -->
       <figure><img src="img/photos/chata.jpg" alt="Hanna i Karol przed chatą krytą strzechą" width="960" height="1280" loading="lazy" data-zoom></figure>
       <figure><img src="img/photos/zachod-1.jpg" alt="Spacer o zachodzie słońca" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <!-- wieczór -->
+      <figure><img src="img/photos/wieczor.jpg" alt="Wieczór pod lampkami na skraju pola" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <!-- pojedyncze – zawsze obok siebie; karol.jpg odbity lustrzanie (oryginał: img/IMG_3616.HEIC), żebyśmy patrzyli na siebie -->
+      <figure><img src="img/photos/hania.jpg" alt="Hanna w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/karol.jpg" alt="Karol w kamiennym oknie" width="960" height="1280" loading="lazy" data-zoom></figure>
+      <!-- oświadczyny -->
+      <figure><img src="img/photos/pierscionek.jpg" alt="Dłoń z pierścionkiem zaręczynowym i nasz cień" width="960" height="1280" style="object-position: center 70%" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/oswiadczyny.jpg" alt="Hanna i Karol tuż po oświadczynach" width="1280" height="960" style="object-position: 62% center" loading="lazy" data-zoom></figure>
+      <figure><img src="img/photos/las.jpg" alt="Hanna i Karol w wiosennym lesie" width="1280" height="960" style="object-position: 60% center" loading="lazy" data-zoom></figure>
     </div>
     <p class="swipe-hint">przesuń →</p>
   </section>
@@ -461,7 +474,7 @@
     </ul>
 
     <p class="subhead reveal">Poznajcie klimat naszego wesela</p>
-    <div class="gallery mood reveal d1">
+    <div class="gallery mood reveal d1" data-infinite>
       <figure><img src="img/dresscode/stroj.jpg" alt="Strój ludowy z wstążkami" width="641" height="800" loading="lazy" data-zoom></figure>
       <figure><img src="img/dresscode/korale.jpg" alt="Korale i ludowe naszyjniki" width="601" height="640" loading="lazy" data-zoom></figure>
       <figure><img src="img/dresscode/dalie.jpg" alt="Dalie w odcieniach czerwieni i pomarańczu" width="601" height="800" loading="lazy" data-zoom></figure>
@@ -476,15 +489,13 @@
     <p class="swipe-hint">przesuń →</p>
   </section>
 
-  <!-- 6. Finał (tło: zdjęcie o zachodzie, przyciemniona tylko góra pod tekstem) -->
+  <!-- 6. Finał (tło: zdjęcie o zachodzie; tekst na górze, przycisk na dole; strona kończy się na zdjęciu) -->
   <section class="final" data-bg="#23283a" data-ink="#f3ede4" data-accent="#d4b98c">
     <p class="eyebrow reveal">Do zobaczenia</p>
     <p class="names reveal d1">Hanna <span class="amp">&</span> Karol</p>
     <p class="lead reveal d2">Nie możemy się doczekać, by świętować ten dzień razem z Wami.</p>
-    <a class="btn reveal d3" id="calendar-btn" href="#">Dodaj do kalendarza</a>
+    <a class="btn reveal" id="calendar-btn" href="#">Dodaj do kalendarza</a>
   </section>
-
-  <footer>28 · 08 · 2027</footer>
 
   <dialog id="lightbox"><img alt=""></dialog>
 
@@ -548,16 +559,50 @@
       "&location=" + encodeURIComponent(WEDDING.location);
     document.getElementById("calendar-btn").target = "_blank";
 
+    // ---- Nieskończona karuzela (data-infinite) ----
+    // Zdjęcia są sklonowane przed i za oryginałami; gdy scroll się zatrzyma
+    // w strefie klonów, niewidocznie przeskakujemy o jeden pełny zestaw.
+    document.querySelectorAll("[data-infinite]").forEach((track) => {
+      const items = [...track.children];
+      const clone = (n) => {
+        const c = n.cloneNode(true);
+        c.setAttribute("aria-hidden", "true");
+        return c;
+      };
+      track.prepend(...items.map(clone));
+      track.append(...items.map(clone));
+      const firstAfter = track.children[items.length * 2];
+      const setWidth = () => firstAfter.offsetLeft - items[0].offsetLeft;
+      const jump = (dx) => {
+        track.style.scrollSnapType = "none"; // bez tego Safari potrafi „odbić” po skoku
+        track.scrollLeft += dx;
+        track.style.scrollSnapType = "";
+      };
+      // start na pierwszym prawdziwym zdjęciu
+      const center = (el) => el.offsetLeft - (track.clientWidth - el.offsetWidth) / 2;
+      requestAnimationFrame(() => jump(center(items[0]) - track.scrollLeft));
+      let t;
+      track.addEventListener("scroll", () => {
+        clearTimeout(t);
+        t = setTimeout(() => {
+          const w = setWidth();
+          const pos = track.scrollLeft + track.clientWidth / 2 - items[0].offsetLeft;
+          if (pos < 0) jump(w);
+          else if (pos > w) jump(-w);
+        }, 120);
+      }, { passive: true });
+    });
+
     // ---- Powiększanie zdjęć (tap → pełny ekran, tap → zamknij) ----
     const lightbox = document.getElementById("lightbox");
     const lightboxImg = lightbox.querySelector("img");
-    document.querySelectorAll("[data-zoom]").forEach((img) =>
-      img.addEventListener("click", () => {
-        lightboxImg.src = img.currentSrc || img.src;
-        lightboxImg.alt = img.alt;
-        lightbox.showModal();
-      })
-    );
+    document.addEventListener("click", (e) => {
+      const img = e.target.closest("[data-zoom]");
+      if (!img) return;
+      lightboxImg.src = img.currentSrc || img.src;
+      lightboxImg.alt = img.alt;
+      lightbox.showModal();
+    });
     lightbox.addEventListener("click", () => lightbox.close());
   </script>
 </body>
